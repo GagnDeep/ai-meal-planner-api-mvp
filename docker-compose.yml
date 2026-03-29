@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./meal_planner.db:/app/meal_planner.db
+    environment:
+      - DATABASE_PATH=/app/meal_planner.db
+    restart: unless-stopped
